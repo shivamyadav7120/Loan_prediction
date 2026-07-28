@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h3 {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Loan Prediction System</h2>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="age" placeholder="Enter Age" required>
+
+        <input type="number" name="income" placeholder="Enter Income" required>
+
+        <input type="number" name="loan_amount" placeholder="Enter Loan Amount" required>
+
+        <input type="number" name="credit_score" placeholder="Enter Credit Score" required>
+
+        <button type="submit">Predict Loan</button>
+
+    </form>
+
+    {% if prediction %}
+        <h3>{{ prediction }}</h3>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
